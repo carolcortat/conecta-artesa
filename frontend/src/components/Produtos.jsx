@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
+
 const IMAGENS_CATEGORIA = {
   'Cerâmica': 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80',
   'Macramê': 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80',
@@ -59,12 +61,13 @@ function Produtos() {
       }
     };
 
-    const [listaProdutos, listaInsumos, listaPedidos, listaCategorias] = await Promise.all([
-      buscar('http://localhost:8080/api/produtos'),
-      buscar('http://localhost:8080/api/insumos'),
-      buscar('http://localhost:8080/api/pedidos'),
-      buscar('http://localhost:8080/api/categorias')
-    ]);
+    const [listaProdutos, listaInsumos, listaPedidos, listaCategorias] =
+  await Promise.all([
+    buscar(`${API_URL}/api/produtos`),
+    buscar(`${API_URL}/api/insumos`),
+    buscar(`${API_URL}/api/pedidos`),
+    buscar(`${API_URL}/api/categorias`)
+  ]);
 
     setProdutos(listaProdutos);
     setInsumosDisponiveis(listaInsumos);

@@ -36,3 +36,101 @@
     transform: rotate(360deg);
   }
 }
+
+.recent-orders-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-top: 24px;
+  box-shadow: 0 4px 20px rgba(74, 46, 53, 0.04);
+  border: 1px solid rgba(140, 109, 88, 0.12);
+}
+
+.recent-orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #8C6D58; /* --clay */
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: #4A2E35; /* --plum */
+  margin: 4px 0 0 0;
+}
+
+.link-ver-todos {
+  background: none;
+  border: none;
+  color: #4A2E35;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.link-ver-todos:hover {
+  text-decoration: underline;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.orders-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8C6D58;
+  padding: 12px 16px;
+  border-bottom: 1px solid #F0EAE6;
+}
+
+.orders-table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #3D2B2F;
+  border-bottom: 1px solid #F7F3F0;
+}
+
+.orders-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Badges de Status na paleta do ConectaArtesã */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-concluído,
+.status-concluido {
+  background-color: rgba(122, 139, 123, 0.16); /* --sage */
+  color: #4E614F;
+}
+
+.status-em-produção,
+.status-em-producao {
+  background-color: rgba(212, 163, 89, 0.18); /* --gold */
+  color: #9A6E27;
+}
+
+.status-aguardando,
+.status-pendente {
+  background-color: rgba(74, 46, 53, 0.1); /* --plum */
+  color: #4A2E35;
+}

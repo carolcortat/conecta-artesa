@@ -36,6 +36,19 @@ function Dashboard() {
       return acc + (prod ? prod.precoFinal : 0) * (p.quantidade || 1);
     }, 0);
 
+  // Função auxiliar para estilizar o badge de acordo com o statusPedido
+  const getStatusStyle = (status) => {
+    switch (status) {
+      case 'Entregue':
+        return { background: 'rgba(102, 132, 118, 0.16)', color: '#486357' };
+      case 'Em produção':
+        return { background: 'rgba(212, 163, 89, 0.20)', color: '#946822' };
+      case 'Novo':
+      default:
+        return { background: 'rgba(74, 46, 53, 0.10)', color: '#4A2E35' };
+    }
+  };
+
   return (
     <div>
       {/* Cabeçalho */}
@@ -53,7 +66,9 @@ function Dashboard() {
       {/* Cards de Métricas com a Paleta do Figma */}
       <div className="stats-grid">
         <div className="stat-card">
-          <div className="stat-icon stat-sage"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-badge-dollar-sign preview-icon"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg></div>
+          <div className="stat-icon stat-sage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-badge-dollar-sign preview-icon"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+          </div>
           <div>
             <span>Recebimentos</span>
             <strong>R$ {totalRecebimentos.toFixed(2)}</strong>
@@ -62,7 +77,9 @@ function Dashboard() {
         </div>
 
         <div className="stat-card">
-          <div className="stat-icon stat-clay"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package preview-icon"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></div>
+          <div className="stat-icon stat-clay">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-package preview-icon"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>
+          </div>
           <div>
             <span>Em Produção</span>
             <strong>{emProducao}</strong>
@@ -71,7 +88,9 @@ function Dashboard() {
         </div>
 
         <div className="stat-card">
-          <div className="stat-icon stat-gold"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hourglass preview-icon"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></div>
+          <div className="stat-icon stat-gold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-hourglass preview-icon"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
+          </div>
           <div>
             <span>Aguardando / Pendentes</span>
             <strong>{aguardando}</strong>
@@ -80,7 +99,9 @@ function Dashboard() {
         </div>
 
         <div className="stat-card">
-          <div className="stat-icon stat-plum"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package-check preview-icon"><path d="M12 22V12"/><path d="m16 17 2 2 4-4"/><path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753"/><path d="M3.29 7 12 12l8.71-5"/><path d="m7.5 4.27 8.997 5.148"/></svg></div>
+          <div className="stat-icon stat-plum">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-package-check preview-icon"><path d="M12 22V12"/><path d="m16 17 2 2 4-4"/><path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753"/><path d="M3.29 7 12 12l8.71-5"/><path d="m7.5 4.27 8.997 5.148"/></svg>
+          </div>
           <div>
             <span>Entregas Concluídas</span>
             <strong>{concluidos}</strong>
@@ -91,7 +112,6 @@ function Dashboard() {
 
       {/* Resumo do Catálogo */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '16px' }}>
-
         {/* Alerta de estoque */}
         <div
           style={{
@@ -171,6 +191,87 @@ function Dashboard() {
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* Lista de Pedidos Recentes (preenche a área inferior da Visão Geral) */}
+      <div className="card" style={{ marginTop: '20px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+          <div>
+            <span className="card-kicker">ACOMPANHAMENTO</span>
+            <h3 style={{ margin: '2px 0 0 0' }}>Pedidos Recentes</h3>
+          </div>
+          <Link
+            to="/pedidos"
+            style={{ color: 'var(--plum-dark)', fontSize: '13px', fontWeight: 700, textDecoration: 'none' }}
+          >
+            Ver todos &gt;
+          </Link>
+        </div>
+
+        {pedidos.length === 0 ? (
+          <p style={{ fontSize: '14px', color: 'var(--ink-soft)', margin: 0 }}>
+            Nenhuma encomenda registrada até o momento.
+          </p>
+        ) : (
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '14px' }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--line)', color: 'var(--ink-soft)', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <th style={{ padding: '10px 12px' }}>Cliente</th>
+                  <th style={{ padding: '10px 12px' }}>Produto</th>
+                  <th style={{ padding: '10px 12px' }}>Qtd.</th>
+                  <th style={{ padding: '10px 12px' }}>Valor Total</th>
+                  <th style={{ padding: '10px 12px' }}>Pagamento</th>
+                  <th style={{ padding: '10px 12px' }}>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...pedidos].reverse().slice(0, 5).map((p) => {
+                  const produtoEncontrado = produtos.find(prod => prod.id === p.produtoId);
+                  const nomeProduto = p.produto?.nome || p.produtoNome || produtoEncontrado?.nome || 'Peça artesanal';
+                  const nomeCliente = p.cliente?.nome || p.clienteNome || p.nomeCliente || `Cliente #${p.clienteId || p.id}`;
+                  const valorCalculado = p.valorTotal != null
+                    ? Number(p.valorTotal)
+                    : (produtoEncontrado ? Number(produtoEncontrado.precoFinal) : 0) * (p.quantidade || 1);
+
+                  return (
+                    <tr key={p.id} style={{ borderBottom: '1px solid var(--line)' }}>
+                      <td style={{ padding: '12px', fontWeight: 600, color: 'var(--plum-dark)' }}>
+                        {nomeCliente}
+                      </td>
+                      <td style={{ padding: '12px', color: 'var(--ink-soft)' }}>
+                        {nomeProduto}
+                      </td>
+                      <td style={{ padding: '12px', color: 'var(--ink-soft)' }}>
+                        {p.quantidade || 1} un.
+                      </td>
+                      <td style={{ padding: '12px', fontWeight: 600, color: 'var(--plum-dark)' }}>
+                        R$ {valorCalculado.toFixed(2)}
+                      </td>
+                      <td style={{ padding: '12px', fontSize: '13px', color: p.pagamentoRecebido ? '#486357' : 'var(--ink-soft)' }}>
+                        {p.pagamentoRecebido ? 'Pago' : 'Pendente'}
+                      </td>
+                      <td style={{ padding: '12px' }}>
+                        <span
+                          style={{
+                            ...getStatusStyle(p.statusPedido),
+                            padding: '4px 12px',
+                            borderRadius: '999px',
+                            fontSize: '12px',
+                            fontWeight: 600,
+                            display: 'inline-block'
+                          }}
+                        >
+                          {p.statusPedido || 'Novo'}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   );
