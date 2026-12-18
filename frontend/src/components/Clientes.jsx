@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_URL } from '../config';
 
 const brl = (valor) =>
   'R$ ' + Number(valor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -30,9 +31,9 @@ function Clientes() {
 
   const carregarDados = async () => {
     const [listaClientes, listaPedidos, listaProdutos] = await Promise.all([
-      buscarLista('http://localhost:8080/api/clientes'),
-      buscarLista('http://localhost:8080/api/pedidos'),
-      buscarLista('http://localhost:8080/api/produtos')
+      buscarLista(`${API_URL}/api/clientes`),
+      buscarLista(`${API_URL}/api/pedidos`),
+      buscarLista(`${API_URL}/api/produtos`)
     ]);
     setClientes(listaClientes);
     setPedidos(listaPedidos);
@@ -81,8 +82,8 @@ function Clientes() {
 
     try {
       const url = editandoId
-        ? `http://localhost:8080/api/clientes/${editandoId}`
-        : 'http://localhost:8080/api/clientes';
+        ? `${API_URL}/api/clientes/${editandoId}`
+        : `${API_URL}/api/clientes`;
 
       const resposta = await fetch(url, {
         method: editandoId ? 'PUT' : 'POST',
@@ -108,7 +109,7 @@ function Clientes() {
   const excluirCliente = async (cliente) => {
     if (!window.confirm(`Excluir o cliente "${cliente.nome}"? Os pedidos dele continuam salvos.`)) return;
     try {
-      const resposta = await fetch(`http://localhost:8080/api/clientes/${cliente.id}`, { method: 'DELETE' });
+      const resposta = await fetch(`${API_URL}/api/clientes/${cliente.id}`, { method: 'DELETE' });
       if (!resposta.ok) {
         alert('Erro ao excluir o cliente.');
         return;

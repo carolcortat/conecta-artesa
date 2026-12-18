@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { estoqueBaixo } from '../utils/estoque';
+import { API_URL } from '../config';
 
 function Dashboard() {
   const [pedidos, setPedidos] = useState([]);
@@ -9,9 +10,9 @@ function Dashboard() {
 
   useEffect(() => {
     Promise.all([
-      fetch('http://localhost:8080/api/pedidos').then(res => res.json()),
-      fetch('http://localhost:8080/api/produtos').then(res => res.json()),
-      fetch('http://localhost:8080/api/insumos').then(res => res.json())
+      fetch(`${API_URL}/api/pedidos`).then(res => res.json()),
+      fetch(`${API_URL}/api/produtos`).then(res => res.json()),
+      fetch(`${API_URL}/api/insumos`).then(res => res.json())
     ])
       .then(([dadosPedidos, dadosProdutos, dadosInsumos]) => {
         setPedidos(dadosPedidos);

@@ -1,63 +1,42 @@
 package com.conectaartesa.backend.controller;
 
 import com.conectaartesa.backend.model.Cliente;
-import com.conectaartesa.backend.repository.ClienteRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
+import com.conectaartesa.backend.service.ClienteService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/clientes")
-@CrossOrigin(origins = "*")
 public class ClienteController {
 
-    @Autowired
-    private ClienteRepository clienteRepository;
+    private final ClienteService clienteService;
+
+    public ClienteController(ClienteService clienteService) {
+        this.clienteService = clienteService;
+    }
 
     // Listar todos os clientes (GET)
     @GetMapping
     public List<Cliente> listarTodos() {
-        return clienteRepository.findAll();
+        return clienteService.listarTodos();
     }
 
     // Cadastrar novo cliente (POST)
     @PostMapping
-    public ResponseEntity<?> criarCliente(@RequestBody Cliente cliente) {
-        if (cliente.getNome() == null || cliente.getNome().trim().isEmpty()) {
-            return ResponseEntity.badRequest().body("Informe o nome do cliente.");
-        }
-        cliente.setId(null);
-        cliente.setNome(cliente.getNome().trim());
-        return ResponseEntity.ok(clienteRepository.save(cliente));
+    public Cliente criarCliente(@RequestBody Cliente cliente) {
+        return clienteService.criar(cliente);
     }
 
     // Atualizar cliente existente (PUT)
     @PutMapping("/{id}")
-    public ResponseEntity<?> atualizarCliente(@PathVariable Long id, @RequestBody Cliente detalhes) {
-        if (detalhes.getNome() == null || detalhes.getNome().trim().isEmpty()) {
-            return ResponseEntity.badRequest().body("Informe o nome do cliente.");
-        }
-        Cliente cliente = clienteRepository.findById(id).orElse(null);
-        if (cliente == null) {
-            return ResponseEntity.notFound().build();
-        }
-        cliente.setNome(detalhes.getNome().trim());
-        cliente.setTelefone(detalhes.getTelefone());
-        cliente.setEmail(detalhes.getEmail());
-        cliente.setEndereco(detalhes.getEndereco());
-        return ResponseEntity.ok(clienteRepository.save(cliente));
+    public Cliente atualizarCliente(@PathVariable Long id, @RequestBody Cliente detalhes) {
+        return clienteService.atualizar(id, detalhes);
     }
 
-    // Deletar um cliente (DELETE) - os pedidos dele continuam guardando o nome
+    // Deletar um cliente (DELETE)
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletarCliente(@PathVariable Long id) {
-        return clienteRepository.findById(id)
-                .map(cliente -> {
-                    clienteRepository.delete(cliente);
-                    return ResponseEntity.ok().<Void>build();
-                })
-                .orElse(ResponseEntity.notFound().build());
+    public void deletarCliente(@PathVariable Long id) {
+        clienteService.excluir(id);
     }
 }

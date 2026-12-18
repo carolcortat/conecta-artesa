@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_URL } from '../config';
 
 const STATUS_OPCOES = ['Novo', 'Em produção', 'Pronto', 'Entregue'];
 const FORMAS_PAGAMENTO = ['Pix', 'Cartão', 'Dinheiro'];
@@ -56,9 +57,9 @@ function Pedidos() {
     };
 
     const [listaPedidos, listaProdutos, listaClientes] = await Promise.all([
-      buscar('http://localhost:8080/api/pedidos'),
-      buscar('http://localhost:8080/api/produtos'),
-      buscar('http://localhost:8080/api/clientes')
+      buscar(`${API_URL}/api/pedidos`),
+      buscar(`${API_URL}/api/produtos`),
+      buscar(`${API_URL}/api/clientes`)
     ]);
     setPedidos(listaPedidos);
     setProdutos(listaProdutos);
@@ -194,8 +195,8 @@ function Pedidos() {
 
     try {
       const url = editandoId
-        ? `http://localhost:8080/api/pedidos/${editandoId}`
-        : 'http://localhost:8080/api/pedidos';
+        ? `${API_URL}/api/pedidos/${editandoId}`
+        : `${API_URL}/api/pedidos`;
 
       const resposta = await fetch(url, {
         method: editandoId ? 'PUT' : 'POST',
@@ -237,7 +238,7 @@ function Pedidos() {
     };
 
     try {
-      const resposta = await fetch(`http://localhost:8080/api/pedidos/${ped.id}`, {
+      const resposta = await fetch(`${API_URL}/api/pedidos/${ped.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(corpo)
@@ -256,7 +257,7 @@ function Pedidos() {
   const excluirPedido = async (ped) => {
     if (!window.confirm(`Excluir o pedido #${String(ped.id).padStart(4, '0')} de ${ped.clienteNome}?`)) return;
     try {
-      const resposta = await fetch(`http://localhost:8080/api/pedidos/${ped.id}`, { method: 'DELETE' });
+      const resposta = await fetch(`${API_URL}/api/pedidos/${ped.id}`, { method: 'DELETE' });
       if (!resposta.ok) {
         alert('Erro ao excluir o pedido.');
         return;

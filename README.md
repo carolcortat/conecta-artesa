@@ -63,9 +63,42 @@ Acesse o seu servidor MySQL local e crie o banco de dados:
 CREATE DATABASE conecta_artesa;
 ```
 
-> **Nota:** Verifique o arquivo `backend/src/main/resources/application.properties` para garantir que o usuário, senha e porta (`3306`) correspondem à sua configuração local do MySQL. As tabelas serão criadas automaticamente pelo Hibernate ao iniciar a API.
+As tabelas serão criadas automaticamente pelo Hibernate ao iniciar a API.
 
-### 2. Iniciar o Backend (Spring Boot)
+### 2. Configurar as variáveis de ambiente
+
+Nenhuma senha fica no código. As configurações vêm de variáveis de ambiente, e cada parte do projeto tem um arquivo `.env.example` como modelo.
+
+**Backend** — dentro da pasta `backend/`, copie o modelo e preencha a senha do seu MySQL:
+
+```bash
+cd backend
+cp .env.example .env
+```
+
+| Variável | Obrigatória | Padrão | Para que serve |
+|---|---|---|---|
+| `SPRING_DATASOURCE_PASSWORD` | Sim | — | Senha do usuário do MySQL |
+| `SPRING_DATASOURCE_URL` | Não | `jdbc:mysql://localhost:3306/conecta_artesa` | Endereço do banco |
+| `SPRING_DATASOURCE_USERNAME` | Não | `root` | Usuário do MySQL |
+| `CORS_ALLOWED_ORIGINS` | Não | `http://localhost:3000` | Endereço(s) do frontend autorizados a chamar a API (separados por vírgula) |
+| `UPLOAD_DIR` | Não | `uploads` | Pasta das imagens enviadas |
+| `PORT` | Não | `8080` | Porta da API |
+
+**Frontend** — só é necessário se o backend não estiver em `http://localhost:8080`:
+
+```bash
+cd frontend
+cp .env.example .env
+```
+
+| Variável | Padrão | Para que serve |
+|---|---|---|
+| `REACT_APP_API_URL` | `http://localhost:8080` | Endereço da API do backend |
+
+> Os arquivos `.env` estão no `.gitignore` e não vão para o GitHub. Em produção, defina as mesmas variáveis no painel da hospedagem (e, no frontend, antes de gerar o build, pois o valor é gravado no código final).
+
+### 3. Iniciar o Backend (Spring Boot)
 
 Abra o terminal na pasta do backend e execute:
 
@@ -76,7 +109,7 @@ Abra o terminal na pasta do backend e execute:
 
 A API estará rodando em: `http://localhost:8080`
 
-### 3. Iniciar o Frontend (ReactJS)
+### 4. Iniciar o Frontend (ReactJS)
 
 Em um novo terminal, acesse a pasta do frontend, instale as dependências e inicie o servidor:
 

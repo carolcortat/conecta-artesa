@@ -29,7 +29,7 @@ public class Pedido {
     @CollectionTable(name = "pedido_itens", joinColumns = @JoinColumn(name = "pedido_id"))
     private List<ItemPedido> itens = new ArrayList<>();
 
-    // Campos de resumo, preenchidos automaticamente pelo controller a partir dos itens
+    // Campos de resumo, preenchidos automaticamente pelo PedidoService a partir dos itens
     // (produtoId = primeiro item, quantidade = soma das quantidades)
     @Column(name = "produto_id")
     private Long produtoId;

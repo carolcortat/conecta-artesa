@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_URL } from '../config';
 
 const FORMAS_PAGAMENTO = ['Pix', 'Cartão', 'Dinheiro'];
 
@@ -19,8 +20,8 @@ function Financeiro() {
   const carregarDados = async () => {
     try {
       const [resPedidos, resProdutos] = await Promise.all([
-        fetch('http://localhost:8080/api/pedidos'),
-        fetch('http://localhost:8080/api/produtos')
+        fetch(`${API_URL}/api/pedidos`),
+        fetch(`${API_URL}/api/produtos`)
       ]);
       const listaPedidos = await resPedidos.json();
       const listaProdutos = await resProdutos.json();
@@ -73,7 +74,7 @@ function Financeiro() {
     };
 
     try {
-      const resposta = await fetch(`http://localhost:8080/api/pedidos/${ped.id}`, {
+      const resposta = await fetch(`${API_URL}/api/pedidos/${ped.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(corpo)

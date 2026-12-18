@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
+import { API_URL } from '../config';
 
 const IMAGENS_CATEGORIA = {
   'Cerâmica': 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80',
@@ -125,7 +124,7 @@ function Produtos() {
     if (!nomeLimpo) return;
 
     try {
-      const resposta = await fetch('http://localhost:8080/api/categorias', {
+      const resposta = await fetch(`${API_URL}/api/categorias`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nome: nomeLimpo })
@@ -149,7 +148,7 @@ function Produtos() {
     if (!window.confirm(`Excluir a categoria "${cat.nome}"?`)) return;
 
     try {
-      const resposta = await fetch(`http://localhost:8080/api/categorias/${cat.id}`, {
+      const resposta = await fetch(`${API_URL}/api/categorias/${cat.id}`, {
         method: 'DELETE'
       });
 
@@ -182,7 +181,7 @@ function Produtos() {
       const dados = new FormData();
       dados.append('arquivo', arquivo);
 
-      const resposta = await fetch('http://localhost:8080/api/uploads', {
+      const resposta = await fetch(`${API_URL}/api/uploads`, {
         method: 'POST',
         body: dados
       });
@@ -245,7 +244,7 @@ function Produtos() {
   const excluirProduto = async (prod) => {
     if (!window.confirm(`Excluir o produto "${prod.nome}"?`)) return;
     try {
-      const resposta = await fetch(`http://localhost:8080/api/produtos/${prod.id}`, { method: 'DELETE' });
+      const resposta = await fetch(`${API_URL}/api/produtos/${prod.id}`, { method: 'DELETE' });
       if (!resposta.ok) {
         const texto = await resposta.text();
         alert(resposta.status === 409 && texto ? texto : 'Erro ao excluir o produto.');
@@ -280,8 +279,8 @@ function Produtos() {
 
     try {
       const url = editandoId
-        ? `http://localhost:8080/api/produtos/${editandoId}`
-        : 'http://localhost:8080/api/produtos';
+        ? `${API_URL}/api/produtos/${editandoId}`
+        : `${API_URL}/api/produtos`;
 
       const resposta = await fetch(url, {
         method: editandoId ? 'PUT' : 'POST',

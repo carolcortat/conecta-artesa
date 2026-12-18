@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { estoqueBaixo, limiteDoInsumo } from '../utils/estoque';
+import { API_URL } from '../config';
 
 const UNIDADES = ['un', 'm', 'cm', 'g', 'kg', 'ml', 'l', 'novelo', 'rolo', 'folha'];
 
@@ -14,7 +15,7 @@ function Insumos() {
 
   const carregarInsumos = async () => {
     try {
-      const resposta = await fetch('http://localhost:8080/api/insumos');
+      const resposta = await fetch(`${API_URL}/api/insumos`);
       const dados = await resposta.json();
       setInsumos(dados);
     } catch (erro) {
@@ -48,7 +49,7 @@ function Insumos() {
   const excluirInsumo = async (ins) => {
     if (!window.confirm(`Excluir o insumo "${ins.nome}"?`)) return;
     try {
-      const resposta = await fetch(`http://localhost:8080/api/insumos/${ins.id}`, { method: 'DELETE' });
+      const resposta = await fetch(`${API_URL}/api/insumos/${ins.id}`, { method: 'DELETE' });
       if (!resposta.ok) {
         alert('Erro ao excluir o insumo.');
         return;
@@ -74,8 +75,8 @@ function Insumos() {
 
     try {
       const url = editandoId
-        ? `http://localhost:8080/api/insumos/${editandoId}`
-        : 'http://localhost:8080/api/insumos';
+        ? `${API_URL}/api/insumos/${editandoId}`
+        : `${API_URL}/api/insumos`;
 
       const resposta = await fetch(url, {
         method: editandoId ? 'PUT' : 'POST',

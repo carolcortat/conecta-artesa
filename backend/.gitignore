@@ -32,9 +32,10 @@ build/
 ### VS Code ###
 .vscode/
 
-# Environment variables
+# Environment variables (o .env.example é o modelo sem segredos e deve ir para o GitHub)
 .env
 .env.*
+!.env.example
 
 # Logs
 *.log
